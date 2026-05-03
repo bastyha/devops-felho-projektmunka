@@ -24,6 +24,10 @@ func index(w http.ResponseWriter, r *http.Request){
 	http.NotFound(w, r)
 }
 
+func checkhealth(w http.ResponseWriter, r *http.Request){
+	w.WriteHeader(http.StatusOK)
+}
+
 func main(){
 	db, err := sqlx.Connect(
 		"postgres",
@@ -54,6 +58,7 @@ func main(){
 	controllers.RegisterChallengeFunctions()
 	controllers.RegisterWs()
 
+	http.HandleFunc("/checkhealth", checkhealth)
 	http.HandleFunc("/", index)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }

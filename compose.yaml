@@ -4,10 +4,10 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
-      interval: 5s
+      interval: 30s
       timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 30s
     environment:
       - POSTGRES_USER=szent
       - POSTGRES_PASSWORD=1234
@@ -28,7 +28,12 @@ services:
       - DB_PORT=5432
       - DB_HOST=db
       - SECRET_KEY="SECRET_KEY_YEK_TERCES"
-
+    healthcheck:
+      test: wget http://localhost:8080/checkhealth -O /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     ports:
       - 8080:8080
     depends_on:
@@ -40,5 +45,6 @@ services:
     ports:
       - 5050:5050
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
