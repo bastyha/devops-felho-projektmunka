@@ -4,10 +4,11 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
-      interval: 30s
-      timeout: 5s
+      interval: 1m30s
+      timeout: 10s
       retries: 5
-      start_period: 30s
+      start_period: 2m
+      start_interval: 2m
     environment:
       - POSTGRES_USER=szent
       - POSTGRES_PASSWORD=1234
