@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - POSTGRES_USER=szent
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=gardener
+      - PGDATA=/app/data
+    ports:
+      - 5432:5432
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db-data:/app/data
+
+  backend:
+    build: ./backend
+    environment:
+      - DB_USER=szent
+      - DB_NAME=gardener
+      - DB_PASSWORD=1234
+      - DB_PORT=5432
+      - DB_HOST=db
+      - SECRET_KEY="SECRET_KEY_YEK_TERCES"
+
+    ports:
+      - 8080:8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - 5050:5050
+    depends_on:
+      - backend
+

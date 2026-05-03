@@ -1,0 +1,946 @@
+body {
+  --dark-green: #386641;
+  --mid-green: #6a994e;
+  --light-green: #a7c957;
+  --vanilla: #f2e8cf;
+  --brick: #bc4749;
+  --disabled-text: #aaa;
+  --disabled: #777;
+  --shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  --svg-color: rgba(10, 10, 10, 0.7);
+  margin: 0;
+  background-color: var(--mid-green);
+  color: var(--vanilla);
+  font-size: 20px;
+}
+
+body * {
+  box-sizing: border-box;
+}
+
+button {
+  background-color: var(--vanilla);
+  color: black;
+  padding: 8px 12px;
+  border: 0px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  place-items: center;
+  place-content: center;
+  flex-direction: row;
+  gap: 8px;
+}
+
+button:disabled {
+  background-color: var(--disabled);
+  color: var(--disabled-text);
+  cursor: auto;
+}
+button:disabled:hover {
+  color: var(--disabled-text);
+  background-color: var(--disabled);
+}
+
+select:disabled {
+  border-color: #666;
+}
+
+a {
+  text-decoration: none;
+  color: var(--vanilla);
+}
+
+button.combined svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  color: var(--svg-color);
+}
+
+button.icon {
+  padding: 2px;
+  width: 40px;
+  height: 40px;
+  background-color: var(--vanilla);
+  border-radius: 100%;
+  color: var(--svg-color);
+}
+button.icon svg {
+  height: 20px;
+  width: 20px;
+}
+
+button:hover {
+  background-color: var(--light-green);
+  color: black;
+}
+
+select {
+  background-color: unset;
+  border: 1px solid black;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* #region */
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined,
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.Mui-required.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined,
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.MuiFormLabel-filled.Mui-required.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined {
+  color: rgba(20, 20, 20, 0.6);
+}
+
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-focused,
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.Mui-required.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-focused,
+.MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-colorPrimary.MuiFormLabel-filled.Mui-required.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-focused {
+  color: var(--vanilla);
+}
+
+/* .MuiInputBase-root.MuiOutlinedInput-root.MuiInputBase-colorPrimary.MuiInputBase-formControl{
+ color: var(--vanilla);
+} */
+.MuiPickersInputBase-root.MuiPickersOutlinedInput-root.MuiPickersInputBase-colorPrimary.MuiPickersInputBase-adornedEnd
+  .MuiPickersOutlinedInput-notchedOutline,
+.MuiInputBase-root.MuiOutlinedInput-root.MuiInputBase-colorPrimary.MuiInputBase-formControl
+  .MuiOutlinedInput-notchedOutline {
+  border-color: black;
+}
+
+.MuiPickersInputBase-root.MuiPickersOutlinedInput-root.MuiPickersInputBase-colorPrimary.MuiPickersInputBase-adornedEnd.Mui-focused
+  .MuiPickersOutlinedInput-notchedOutline,
+.MuiInputBase-root.MuiOutlinedInput-root.MuiInputBase-colorPrimary.MuiInputBase-formControl.Mui-focused
+  .MuiOutlinedInput-notchedOutline {
+  border-color: var(--vanilla);
+}
+
+.MuiPickersInputBase-root.MuiPickersOutlinedInput-root.MuiPickersInputBase-colorPrimary.MuiPickersInputBase-adornedEnd
+  button {
+  box-shadow: unset;
+}
+
+/* #endregion */
+
+/* --------------header ---------------*/
+/* #region */
+
+header {
+  width: 100%;
+  background-color: #007700;
+  display: flex;
+  flex-direction: row;
+  place-items: center;
+  justify-content: space-between;
+  padding: 5px 20px;
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+.active-page {
+  background-color: var(--brick);
+  color: var(--vanilla);
+}
+
+header .navigating {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: auto;
+}
+/* #endregion */
+
+/*------------ register, login--------------- */
+/* #region */
+.form-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.form-front {
+  position: relative;
+  padding: 10px;
+  width: 400px;
+  border: 2px solid var(--dark-green);
+  border-radius: 5px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.error {
+  color: #ff0000;
+}
+
+.register-image.register-image {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.register-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 300px;
+}
+
+.register-image-container button {
+  position: absolute;
+  right: 0;
+  box-shadow: 0px 0px 10px 3px black;
+}
+/* #endregion */
+
+/*--------------forum -----------------*/
+/* #region */
+.forum {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  height: 100%;
+}
+
+.forum-scrollable {
+  overflow: auto;
+  flex-grow: 1;
+  min-height: 2rem;
+  padding: 15px;
+  padding-bottom: 0px;
+}
+
+.forum-details {
+  background-color: var(--brick);
+  padding: 15px;
+  border-radius: 20px;
+  border: 2px solid var(--dark-green);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: auto 20%;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.forum-details h1 {
+  margin: 0;
+  text-align: center;
+}
+
+.owner-details a {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  gap: 8px;
+}
+
+a .owner-image {
+  max-width: 100px;
+  max-height: 100px;
+}
+
+.owner-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  padding-top: 15px;
+  gap: 5px;
+}
+.owner-actions button {
+  width: 50px;
+  height: 50px;
+}
+.owner-actions button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.forum-main {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  justify-content: space-evenly;
+}
+
+.forum-changer {
+  width: 100%;
+}
+
+.forum-changer.forum-details {
+  gap: 20px;
+}
+
+.forum-changer-inputs {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 10px;
+}
+.forum-changer-inputs > * {
+  flex-grow: 1;
+}
+
+.forum-changer-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  height: 100%;
+  width: 100%;
+}
+
+.forum-changer-buttons button {
+  height: 100%;
+  flex-grow: 1;
+  width: auto;
+}
+
+.solution {
+  grid-column: 1/3;
+  width: 70%;
+}
+
+.solution-text {
+  text-align: center;
+  padding-bottom: 10px;
+  font-size: 24px;
+}
+/* #endregion */
+/* ------------------------homepage -------------------*/
+/* #region */
+.home-page {
+  padding: 0 50px;
+  overflow: auto;
+  flex-grow: 1;
+  padding-bottom: 20px;
+}
+
+.recents {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.list-container {
+  border: 2px var(--dark-green) solid;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.list-container-title {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: solid 1px var(--dark-green);
+  padding: 10px 30px;
+  align-items: center;
+}
+
+.more-button {
+  padding: 15px 30px;
+}
+.more-button button {
+  width: 100%;
+}
+
+.list-container-title h1 {
+  margin: 0;
+}
+
+.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-sizeMedium {
+  width: 50px;
+  height: 50px;
+}
+
+.MuiButtonBase-root.MuiIconButton-root.MuiIconButton-sizeMedium
+  .MuiSvgIcon-root.MuiSvgIcon-fontSizeMedium {
+  height: 40px;
+  width: 40px;
+}
+
+.list-item {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  padding: 10px 30px;
+}
+
+.list-item:hover {
+  background-color: var(--dark-green);
+}
+/* #endregion */
+
+/*---------------------- post inupt -----------------*/
+/* #region */
+.post-input {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 0px 15px;
+  padding-bottom: 10px;
+}
+.post-input .MuiFormControl-root.MuiTextField-root {
+  width: 100%;
+}
+
+.post-input .buttons {
+  display: flex;
+  flex-direction: column;
+  place-content: center;
+  gap: 10px;
+}
+
+.post-input .buttons > * {
+  flex-grow: 1;
+}
+
+.fileinput {
+  cursor: pointer;
+  width: 100%;
+  min-width: 100px;
+  display: flex;
+  flex-direction: row;
+  place-items: center;
+  gap: 8px;
+  justify-content: center;
+
+  background-color: var(--vanilla);
+  color: black;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  flex-grow: 1;
+}
+
+.fileinput:hover {
+  background-color: var(--light-green);
+}
+
+.added-file {
+  padding-bottom: 5px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  font-size: 16px;
+  align-content: center;
+}
+.added-file div {
+  width: 70px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.added-file button.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.fileinput #fileinput {
+  display: none;
+  z-index: 10;
+}
+
+.fileinput svg {
+  color: var(--svg-color);
+  vertical-align: middle;
+}
+
+.fileinput-container {
+  display: flex;
+  flex-direction: column;
+}
+/* #endregion */
+
+/*---------------------------post-----------------------------------*/
+/* #region */
+.post {
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  grid-template: 'user content';
+  grid-template-columns: 20% auto;
+  background-color: var(--dark-green);
+  box-shadow: var(--shadow);
+}
+
+.post-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.post-actions button {
+  width: 50px;
+  height: 50px;
+}
+.post-actions button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.user-details {
+  grid-area: user;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  gap: 10px;
+  place-content: center;
+  border-right: 1px solid var(--vanilla);
+  text-align: center;
+}
+
+.user-details .ellipsis {
+  width: 80%;
+}
+
+.owner-post {
+  background-color: var(--vanilla);
+  color: black;
+}
+
+.owner-post a {
+  color: var(--dark-green);
+  color: black;
+}
+
+.owner-post .post-actions button {
+  background-color: var(--dark-green);
+  color: var(--vanilla);
+}
+.owner-post .post-actions button:hover {
+  background-color: var(--light-green);
+  color: black;
+}
+
+.owner-post .user-details {
+  border-right: 1px solid var(--dark-green);
+}
+
+.owner-post.flipped .user-details {
+  border-right: 0px;
+  border-left: 1px solid var(--dark-green);
+}
+
+.user-details a {
+  display: contents;
+}
+
+.content {
+  grid-area: content;
+  padding-left: 15px;
+}
+
+.content .post-input {
+  height: 100%;
+  padding: 0;
+}
+.content form {
+  height: 100%;
+}
+.content .post-input .MuiInputBase-colorPrimary {
+  height: 100%;
+}
+.content .post-input .MuiInputBase-colorPrimary textarea {
+  height: 100% !important;
+}
+
+.content .post-input button.icon,
+.owner-post .content .post-input .alternative {
+  background-color: var(--dark-green);
+  color: var(--vanilla);
+}
+
+.owner-post .content .post-input svg {
+  color: var(--vanilla);
+}
+.content .post-input button.icon:hover,
+.content .post-input .alternative:hover {
+  background-color: var(--light-green);
+  color: black;
+}
+.content .post-input .alternative:hover svg {
+  color: black;
+}
+
+.content div ~ img {
+  padding-top: 10px;
+}
+
+.post-image {
+  display: block;
+  max-width: 80%;
+  height: auto;
+  max-height: 400px;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flipped {
+  grid-template: 'content user';
+  grid-template-columns: auto 20%;
+}
+
+.flipped .content {
+  padding-left: 0px;
+  padding-right: 15px;
+}
+
+.flipped .user-details {
+  border-right: 0px;
+  border-left: 1px solid var(--vanilla);
+}
+.non-owner-input textarea {
+  color: var(--vanilla);
+}
+/* #endregion */
+
+/*----------------search ------------------------*/
+/* #region */
+.search-line {
+  display: block;
+  text-decoration: none;
+  color: white;
+  padding: 10px 30px;
+  margin: 10px 40px;
+  border-radius: 5px;
+  border: 2px solid var(--dark-green);
+}
+
+.search-line img {
+  padding-top: 10px;
+}
+
+.search-line:hover {
+  background-color: var(--dark-green);
+}
+.search-results {
+  overflow: auto;
+  flex-grow: 1;
+}
+
+.search-page {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.search-page h1 {
+  text-align: center;
+}
+
+.searchbar {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.searchbar > * {
+  flex-grow: 1;
+}
+.search-button {
+  flex-grow: 0;
+  width: 64px;
+}
+
+.search-select {
+  flex-grow: 0;
+}
+/* #endregion */
+
+/*-------------profile dislay ------------------*/
+/* #region */
+.profile-display {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  place-items: center;
+  border: 2px var(--dark-green) solid;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin: 20px 0px;
+  padding: 30px;
+  position: relative;
+}
+
+.profile-edit {
+  position: absolute;
+  right: 30px;
+  top: 30px;
+}
+
+.user-props h1 {
+  margin: 0;
+  text-align: center;
+}
+.user-props div {
+  font-size: 24px;
+}
+
+.user-image {
+  object-fit: cover;
+  object-position: 50% 50%;
+  max-width: 60px;
+  max-height: 60px;
+  border-radius: 20px;
+}
+
+.profile-display-img {
+  max-width: 400px;
+  max-height: 400px;
+}
+/* #endregion */
+
+/*---------------------challenge details --------------------*/
+
+/* #region */
+.challenge-details {
+  background-color: var(--brick);
+  margin: 10px;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+}
+
+.challenge-details h1 {
+  margin: 0;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.challenge-details .actions {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  right: 20px;
+  top: 20px;
+}
+
+.challenge-details .actions button {
+  width: 50px;
+  height: 50px;
+}
+
+.challenge-details .actions button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.challenge-change {
+  display: grid;
+  grid-template-columns: 1fr 1fr 10% 10%;
+  gap: 10px;
+}
+
+.challenge-change .description {
+  grid-column: 1/5;
+}
+
+.submitter {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px;
+  border: 2px solid var(--dark-green);
+  box-shadow: var(--dark-green);
+}
+
+.submitter > * {
+  flex-grow: 1;
+}
+
+.leaderboard h1 {
+  text-align: center;
+}
+
+.leaderboard {
+  margin: 10px;
+  padding: 10px;
+}
+
+.challenge-container {
+  flex-grow: 1;
+  overflow: auto;
+}
+
+.challenger {
+  display: grid;
+  grid-template-columns: 15% 20% 40% 15% 5%;
+  margin-bottom: 10px;
+  padding: 10px 0px;
+  border-bottom: 2px solid var(--dark-green);
+  gap: 15px;
+  align-items: center;
+}
+
+.challenger.head > div:nth-child(1) {
+  text-align: center;
+}
+
+.challenger a {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.challenger .user-details a {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  gap: 10px;
+}
+
+.challenger.head {
+  font-weight: bold;
+  font-size: 25px;
+  border-bottom: 6px double var(--dark-green);
+}
+
+.score {
+  align-self: center;
+  text-align: end;
+}
+
+.challenger button {
+  align-self: center;
+}
+
+.challenger .user-details {
+  grid-area: unset;
+  border: 0px;
+}
+.save-scores {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* #endregion */
+
+/*-------------------creates---------------------*/
+/* #region */
+
+.form-front.forum-form {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+}
+
+.form-front.forum-form .post-input {
+  padding: 0;
+}
+.form-front.forum-form select {
+  padding: 16.5px;
+}
+
+.challenge-form {
+  width: 60%;
+}
+/* #endregion */
+
+.own-search {
+  display: flex;
+  width: 100%;
+  padding: 20px;
+}
+.search-field {
+  flex-grow: 1;
+}
+
+.own-line-header {
+  padding: 15px 40px;
+  margin: 0px 40px;
+  font-weight: bold;
+  font-size: 24px;
+  border-bottom: 6px double var(--dark-green);
+}
+
+.own-line {
+  padding: 15px 20px;
+  margin: 0px 60px;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.own-line:hover {
+  background-color: var(--dark-green);
+}
+
+.own-forum {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.not-found {
+  text-align: center;
+}
+
+.own-challenge {
+  display: grid;
+  grid-template-columns: 3fr 3fr 2fr 2fr 1fr;
+}
+.own-line.own-challenge:hover {
+  background-color: unset;
+}
+.own-line.own-challenge {
+  padding: 0;
+  padding-right: 20px;
+}
+.own-line.own-challenge > * {
+  padding: 15px 0px;
+}
+.own-line.own-challenge > *:nth-child(-n + 2) {
+  padding-left: 20px;
+}
+
+.own-challenge span {
+  text-align: center;
+}
+
+.centered {
+  text-align: center;
+}
+
+.hoverable:hover {
+  background-color: var(--dark-green);
+}
+
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+}
+
+.big-center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+.big-center svg {
+  color: var(--dark-green);
+}

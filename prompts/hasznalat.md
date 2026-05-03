@@ -1,0 +1,1 @@
+Nem használtam mesterséges intelligenciát.
