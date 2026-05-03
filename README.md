@@ -3,7 +3,8 @@
 Az egész alkalmazás konténerizálva van, így amennyiben van a gépen docker,
 akkor elég a root mappában a `docker compose up` kiadása, és akkor elindul
 a szerver minden komponense, és használható is az alkalmazás. Az inicializált
-adatbázist `./db-data` alá hozza létre.
+adatbázist `./db-data` alá hozza létre. A frontend az `5050`-es porton indul,
+a backend pedig a `8080`-ason.
 
 # Natív futtatás
 
