@@ -76,7 +76,9 @@ func ReadChallengers(id *uuid.UUID) ([]models.ChallengerData, error) {
 			diaries,
 			users
 		WHERE (challengers.DiaryId = diaries.Id AND diaries.UserId = users.Id)
-		AND challengers.ChallengeId = $1;`, id)
+		AND challengers.ChallengeId = $1
+		ORDER BY Score DESC
+		;`, id)
 	if err != nil {
 		return nil, err
 	}
