@@ -9,7 +9,7 @@ import {
   getOwnedForums,
   getUser,
 } from '../rest/user';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 
 import ListContainer from './ListContainer';
 import ChallengeList from './ChallengeList';

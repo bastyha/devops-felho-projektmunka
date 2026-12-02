@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Gardener
+    orgId: 1
+    folder: Gardener
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards

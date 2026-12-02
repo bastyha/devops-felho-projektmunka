@@ -1,6 +1,6 @@
 import { createBrowserRouter, redirect, RouterProvider } from 'react-router';
 import './App.css';
-import { useUserContext } from './context/UserContext';
+import { useUserContext } from './context/useUserContext';
 import Posts from './Posts';
 import { useMemo } from 'react';
 import Layout from './layout/Layout';

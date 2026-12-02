@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 import { categories } from '../constants';
 import { changeForum, deleteForum } from '../rest/forum';
 import { Button, IconButton, NativeSelect, TextField } from '@mui/material';

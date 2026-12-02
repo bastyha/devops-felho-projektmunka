@@ -11,7 +11,11 @@ profile.cov
 go.work
 go.work.sum
 .env
+.env.*
+!.env.example
 node_modules
 *.swp
 build/
 db-data
+/backups/
+__pycache__

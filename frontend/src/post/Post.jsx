@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router';
 import UserImage from '../UserImage';
 import CheckIcon from '@mui/icons-material/Check';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { changePost, deletePost } from '../rest/post';

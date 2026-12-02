@@ -1,4 +1,4 @@
-import { useUserContext } from "./context/UserContext";
+import { useUserContext } from "./context/useUserContext";
 
 function Posts(){
   const {user} = useUserContext();

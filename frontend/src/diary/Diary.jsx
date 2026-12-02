@@ -10,7 +10,7 @@ import {
 } from '../rest/diary';
 
 import PostInput from '../post/PostInput';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 import { Button, IconButton, NativeSelect, TextField } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';

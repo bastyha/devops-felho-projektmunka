@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.13-alpine
+        env:
+          POSTGRES_USER: szent
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: gardener
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U szent -d gardener"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Load database fixture
+        run: |
+          docker run --rm --network host \
+            --volume "$PWD/init.sql:/init.sql:ro" \
+            --env PGPASSWORD=ci-only-password \
+            postgres:16.13-alpine psql \
+              --host 127.0.0.1 --username szent --dbname gardener \
+              --set ON_ERROR_STOP=on --file /init.sql
+      - name: Test and vet backend
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgres://szent:ci-only-password@127.0.0.1:5432/gardener?sslmode=disable
+          SECRET_KEY: ci-only-secret-key-with-at-least-32-characters
+        run: |
+          go test -race ./...
+          go vet ./...
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.1"
+      - name: Prepare reports directory
+        run: mkdir -p artifacts
+      - name: Prepare vulnerability database cache
+        run: mkdir -p "$HOME/.cache/trivy"
+      - name: Validate Compose and Kubernetes desired state
+        env:
+          DB_PASSWORD: ci-only-password
+          SECRET_KEY: ci-only-secret-key-with-at-least-32-characters
+          GRAFANA_ADMIN_PASSWORD: ci-only-grafana-password
+        run: |
+          docker compose config --quiet
+          go install sigs.k8s.io/kustomize/kustomize/v5@v5.6.0
+          "$HOME/go/bin/kustomize" build deploy/overlays/staging >/dev/null
+          "$HOME/go/bin/kustomize" build deploy/overlays/production >/dev/null
+      - name: Scan tracked source for leaked secrets
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 \
+            detect --source=/repo --no-git --redact --exit-code 1
+      - name: Build container images for scanning
+        run: |
+          docker build --tag gardener-backend:ci --file backend/Dockerfile backend
+          docker build --tag gardener-frontend:ci --file frontend/Dockerfile frontend
+          docker build --tag gardener-database:ci --file database/Dockerfile .
+      - name: Scan source and container images
+        run: |
+          docker run --rm -v "$PWD:/repo" \
+            -v "$HOME/.cache/trivy:/root/.cache" aquasec/trivy:0.77.0 \
+            fs --scanners vuln,secret,misconfig --severity CRITICAL \
+            --exit-code 1 --format table --quiet /repo
+          for image in gardener-backend:ci gardener-frontend:ci gardener-database:ci; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$HOME/.cache/trivy:/root/.cache" \
+              aquasec/trivy:0.77.0 image --severity CRITICAL --exit-code 1 --quiet "$image"
+          done
+      - name: Generate source and image SBOMs
+        run: |
+          docker run --rm -v "$PWD:/repo" anchore/syft:v1.20.0 \
+            dir:/repo -o cyclonedx-json=/repo/artifacts/source.cdx.json
+          for image in gardener-backend:ci gardener-frontend:ci gardener-database:ci; do
+            name="${image%%:*}"
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "$PWD/artifacts:/artifacts" anchore/syft:v1.20.0 \
+              "docker:$image" -o "cyclonedx-json=/artifacts/$name.cdx.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supply-chain-reports
+          path: artifacts/
+          retention-days: 90

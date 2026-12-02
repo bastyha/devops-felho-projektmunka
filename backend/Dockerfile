@@ -1,8 +1,6 @@
-FROM golang:1.26-alpine AS builder
+FROM golang:1.26.1-alpine AS builder
 
-ENV CGO_ENABLED=0 \
-    GOOS=linux \
-    GOARCH=amd64
+ENV CGO_ENABLED=0
 
 WORKDIR /build
 
@@ -12,12 +10,14 @@ RUN go mod download
 
 COPY . .
 
-RUN go build -o /app .
+RUN go build -trimpath -ldflags="-s -w" -o /app .
 
 FROM alpine:3.23 AS final
 
-COPY --from=builder /app /bin/app
+COPY --from=builder --chown=65532:65532 /app /app
 
 EXPOSE 8080
 
-CMD ["bin/app"]
+USER 65532:65532
+
+ENTRYPOINT ["/app"]

@@ -1,42 +1,41 @@
 services:
   db:
-    image: postgres
+    build:
+      context: .
+      dockerfile: database/Dockerfile
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
-      interval: 1m30s
-      timeout: 10s
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
       retries: 5
-      start_period: 2m
-      start_interval: 2m
+      start_period: 30s
     environment:
-      - POSTGRES_USER=szent
-      - POSTGRES_PASSWORD=1234
-      - POSTGRES_DB=gardener
-      - PGDATA=/app/data
+      POSTGRES_USER: ${DB_USER:-szent}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-gardener}
     ports:
-      - 5432:5432
+      - "${DB_EXPOSE_PORT:-5432}:5432"
     volumes:
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-      - ./db-data:/app/data
+      - database-data:/var/lib/postgresql/data
 
   backend:
     build: ./backend
     environment:
-      - DB_USER=szent
-      - DB_NAME=gardener
-      - DB_PASSWORD=1234
-      - DB_PORT=5432
-      - DB_HOST=db
-      - SECRET_KEY="SECRET_KEY_YEK_TERCES"
+      DB_USER: ${DB_USER:-szent}
+      DB_NAME: ${DB_NAME:-gardener}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_PORT: 5432
+      DB_HOST: db
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
     healthcheck:
-      test: wget http://localhost:8080/checkhealth -O /dev/null
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/readyz"]
       interval: 5s
       timeout: 5s
       retries: 5
       start_period: 10s
     ports:
-      - 8080:8080
+      - "${BACKEND_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -44,8 +43,45 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - 5050:5050
+      - "${FRONTEND_PORT:-5050}:5050"
     depends_on:
       backend:
         condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: ["observability"]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  database-data:
+  prometheus-data:
+  grafana-data:
 

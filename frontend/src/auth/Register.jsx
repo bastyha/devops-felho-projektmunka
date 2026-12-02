@@ -1,7 +1,7 @@
 import { Button, IconButton, TextField } from '@mui/material';
 import { NavLink, useNavigate } from 'react-router';
 import { useState } from 'react';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 import FileInput from '../FileInput';
 import { changeUser } from '../rest/user';
 import UserImage from '../UserImage';
@@ -22,7 +22,11 @@ function Register() {
       _errors['PasswordAgain'] = "Passwords don't match!";
       wasError = true;
     }
-    (async () => {
+    if (wasError) {
+      setErrors(_errors);
+      return;
+    }
+    return (async () => {
       try {
         const token = await registerUser(formData);
         sessionStorage.setItem('token', token);

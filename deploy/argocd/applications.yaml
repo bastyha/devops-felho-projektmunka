@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gardener-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bastyha/devops-projektmunka.git
+    targetRevision: main
+    path: deploy/overlays/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gardener-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gardener-production
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bastyha/devops-projektmunka.git
+    targetRevision: main
+    path: deploy/overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gardener-production
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

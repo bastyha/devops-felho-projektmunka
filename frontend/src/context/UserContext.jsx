@@ -1,9 +1,8 @@
-import { createContext, useContext, useState } from 'react';
+import { useState } from 'react';
 import { login, register } from '../rest/auth';
 import { decodeToken } from 'react-jwt';
 import { getUser } from '../rest/user';
-
-const UserContext = createContext();
+import UserContext from './user-context';
 
 function UserContextProvider({ children }) {
   const [user, setUser] = useState();
@@ -43,9 +42,4 @@ function UserContextProvider({ children }) {
   );
 }
 
-function useUserContext() {
-  return useContext(UserContext);
-}
-
 export default UserContextProvider;
-export { useUserContext };

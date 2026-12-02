@@ -2,7 +2,7 @@ import UserImage from './UserImage';
 import EditIcon from '@mui/icons-material/Edit';
 import { IconButton } from '@mui/material';
 import { useNavigate } from 'react-router';
-import { useUserContext } from './context/UserContext';
+import { useUserContext } from './context/useUserContext';
 
 function ProfileDisplay({ user }) {
   const { user: currentUser } = useUserContext();

@@ -8,7 +8,7 @@ import {
   getCompatibleDiaries,
   saveScores,
 } from '../rest/challenge';
-import { useUserContext } from '../context/UserContext';
+import { useUserContext } from '../context/useUserContext';
 import { Button, IconButton, NativeSelect, TextField } from '@mui/material';
 import ChallengeDetails from './ChallengeDetails';
 import DeleteIcon from '@mui/icons-material/Delete';

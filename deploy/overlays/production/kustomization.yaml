@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: gardener-production
+
+resources:
+  - ../../base
+
+images:
+  - name: gardener-backend
+    newName: ghcr.io/bastyha/devops-projektmunka/backend
+    newTag: v0.1.0
+  - name: gardener-frontend
+    newName: ghcr.io/bastyha/devops-projektmunka/frontend
+    newTag: v0.1.0
+  - name: gardener-database
+    newName: ghcr.io/bastyha/devops-projektmunka/database
+    newTag: v0.1.0
